@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linha</title>
+    <style>
+        #nao {
+            display: none;
+        }
+
+        #tem {
+            display: none;
+        }
+    </style>
+    <script>
+        window.onload = inicio;
+        let ic_true, ic_false, saida;
+
+        function inicio() {
+            let btn = document.getElementById('botao');
+            btn.addEventListener('click', avalia);
+            ic_true = document.getElementById('tem');
+            ic_false = document.getElementById('nao');
+            saida = document.getElementById('saida');
+        }
+
+        function avalia() {
+            ic_true.style.display = 'none';
+            ic_false.style.display = 'none';
+            let campo = document.getElementById('linha');
+            let texto = campo.value;
+            // console.log(texto);
+
+            // true se começar com #
+            // false caso contrário:
+            // console.log(texto.startsWith("#"));
+            if (texto.startsWith("#")) {
+                console.log('Começa com #');
+                // muda o display de ic_true, mostrando o ícone na tela
+                ic_true.style.display = 'block';
+            } else {
+                console.log('NÃO começa com #');
+                ic_false.style.display = 'block';
+            }
+        }
+    </script>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+
+<body>
+    <label for="">Texto:</label>
+    <input type="text" id="linha"><br>
+    <button id="botao">Verificar</button>
+    <p>
+        <span class="material-symbols-outlined" id="tem">
+            check
+        </span>
+        <span class="material-symbols-outlined" id="nao">
+            close
+        </span>
+    </p>
+    <div id="saida">
+
+    </div>
+</body>
+
+</html>
